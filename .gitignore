@@ -1,0 +1,11 @@
+# סודות: קובצי מפתח לא עולים לגיט (חוץ מהתבנית)
+.env
+.env.*
+!.env.example
+*.env.txt
+
+# תלויות
+node_modules/
+
+# הגדרות מקומיות של Claude Code
+.claude/settings.local.json

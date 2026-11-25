@@ -1,0 +1,13 @@
+{
+  "name": "du-siach",
+  "version": "0.1.0",
+  "description": "דו-שיח: תקשורת רגועה בין הורים גרושים, בעזרת AI",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "latest"
+  }
+}

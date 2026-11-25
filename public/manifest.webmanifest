@@ -1,0 +1,12 @@
+{
+  "name": "דו-שיח",
+  "short_name": "דו-שיח",
+  "description": "תקשורת רגועה בין הורים גרושים, בעזרת AI",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "/#home",
+  "display": "standalone",
+  "background_color": "#F7F3EC",
+  "theme_color": "#F7F3EC",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
