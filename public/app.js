@@ -54,7 +54,7 @@ function seed() {
     { id: uid(), type: 'swap', title: `החלפה אושרה: ${dayLabel(addDays(t, -40))} עבר להורה ב׳`, detail: 'שני ההורים אישרו', ts: now - 40 * DAY },
     { id: uid(), type: 'expense', title: 'הוצאה אושרה: משקפיים', detail: '₪640 · שילם/ה הורה א׳', ts: now - 9 * DAY },
     { id: uid(), type: 'decision', title: 'הוסכם: האיסוף ממסיבת הכיתה אצל הורה א׳', detail: 'סומן מתוך השיחה בצ׳אט', ts: now - 15 * DAY },
-    { id: uid(), type: 'decision', title: 'הוסכם: חוג שחייה ביום שלישי ב-17:30', detail: 'סומן מתוך השיחה בצ׳אט', ts: now - 4 * DAY },
+    { id: uid(), type: 'decision', title: 'הוסכם: חוג שחייה ביום שלישי ב-17:30', detail: 'סומן מתוך השיחה בצ׳אט', ts: now - 4 * DAY, forKids: true },
     { id: uid(), type: 'expense', title: 'הוצאה אושרה: ציוד לבית ספר', detail: '₪210 · שילם/ה הורה א׳', ts: now - 1 * DAY },
   );
   return s;
@@ -356,13 +356,16 @@ function markAgreement(m) {
     <h2>מה הוסכם?</h2>
     <p>ההסכמה תירשם בציר הזמן, עם תאריך, כדי ששניכם תוכלו לחזור אליה.</p>
     <label class="field"><span>ניסוח ההסכמה</span><textarea name="t" rows="3" required>${esc(m.text)}</textarea></label>
+    <label class="check-row"><input type="checkbox" name="kids" id="forKids"><span>להציג גם במסך של ${esc(state.settings.child)}<small>מתאים לחוגים, אירועים ותוכניות. לא לענייני כסף או מחלוקות.</small></span></label>
     <div class="btn-row"><button class="btn primary" value="ok">${ICON.check}<span>רישום ההסכמה</span></button><button class="btn ghost" value="cancel" formnovalidate>ביטול</button></div>`);
   dialog.addEventListener('close', function h() {
     dialog.removeEventListener('close', h);
     if (dialog.returnValue !== 'ok') return;
     const t = dialog.querySelector('textarea').value.trim();
+    const forKids = dialog.querySelector('#forKids').checked;
     if (!t) return;
     log('decision', `הוסכם: ${t}`, `סומן מתוך השיחה בצ׳אט על ידי ${nameOf(me())}`);
+    if (forKids) state.log[state.log.length - 1].forKids = true;
     save();
     toast('ההסכמה נרשמה בציר הזמן');
   });
@@ -611,23 +614,24 @@ function renderKids() {
   const s = state.settings;
   const who = custody(t);
   const nh = nextHandoff(t);
-  const lastDecision = [...state.log].filter((e) => e.type === 'decision').sort((a, b) => b.ts - a.ts)[0];
+  // רק הסכמות שההורים בחרו להציג לילד (חוגים, אירועים), לא כל הסכמה מהצ׳אט
+  const lastDecision = [...state.log].filter((e) => e.type === 'decision' && e.forKids).sort((a, b) => b.ts - a.ts)[0];
   let week = '';
   for (let i = 0; i < 7; i++) {
     const d = addDays(t, i);
     const w = custody(d);
-    week += `<div class="day ${w} ${i === 0 ? 'today' : ''}"><span>${WD_SHORT[d.getDay()]}</span><b>${d.getDate()}</b><small>${letterOf(w)}</small></div>`;
+    const dayName = i === 0 ? 'היום' : i === 1 ? 'מחר' : WD_SHORT[d.getDay()];
+    week += `<div class="day ${w} ${i === 0 ? 'today' : ''}" aria-label="${dayLabel(d)}: אצל ${esc(nameOf(w))}"><span>${dayName}</span><b>${d.getDate()}</b><small>${esc(nameOf(w))}</small></div>`;
   }
   view.innerHTML = `
     <div class="kids-wrap">
       <div class="kids-top"><h1>היי ${esc(s.child)}!</h1><a class="link-btn" href="#home" style="color:#5B4A1A">חזרה להורים</a></div>
-      <div class="kid-card"><p class="l">הלילה את/ה ישן/ה אצל</p><p class="kid-name ${who === "B" ? "b" : ""}">${esc(nameOf(who))}</p></div>
+      <div class="kid-card"><p class="l">הלילה ישנים אצל</p><p class="kid-name ${who === "B" ? "b" : ""}">${esc(nameOf(who))}</p></div>
       ${nh ? `<div class="kid-row"><span class="ic ${nh.to === 'B' ? 'rose' : 'teal'}">${ICON.home}</span><span><span class="t" style="display:block">ב${dayLabel(nh.date)} עוברים ל${esc(nameOf(nh.to))}</span><span class="s">ב-${esc(s.handoff)}, ב${esc(s.handoffPlace)}</span></span></div>` : ''}
       ${lastDecision ? `<div class="kid-row"><span class="ic green">${ICON.star}</span><span><span class="t" style="display:block">${esc(lastDecision.title.replace(/^הוסכם:\s*/, ''))}</span><span class="s">ההורים סיכמו</span></span></div>` : ''}
       <div style="display:flex;flex-direction:column;gap:10px">
         <p style="margin:0;font-size:18px;font-weight:700">השבוע הקרוב</p>
         <div class="grid7 kid-week">${week}</div>
-        <div class="legend" style="padding:0"><span><i style="background:var(--teal-soft)"></i>אצל ${esc(nameOf('A'))}</span><span><i style="background:var(--rose-soft)"></i>אצל ${esc(nameOf('B'))}</span></div>
       </div>
     </div>`;
 }
@@ -723,7 +727,7 @@ function route() {
 window.addEventListener('hashchange', route);
 
 /* ---------- התאמת גודל כתב: במקום לחתוך עם נקודות, מקטינים עד שנכנס ---------- */
-const FIT_SELECTOR = '.row-card .t, .row-card .s, .chips button';
+const FIT_SELECTOR = '.row-card .t, .row-card .s, .chips button, .kid-week .day small';
 const FIT_MIN = 11; // פיקסלים: מתחת לזה עוברים לשורה שנייה במקום להקטין עוד
 function fitText() {
   document.querySelectorAll(FIT_SELECTOR).forEach((el) => {

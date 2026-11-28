@@ -274,6 +274,11 @@ textarea { resize: none; min-height: 76px; }
 .kid-week .day { height: auto; padding: 8px 0; border-radius: 16px; gap: 2px; }
 .kid-week .day span { font-size: 12px; font-weight: 500; }
 .kid-week .day b { font-size: 20px; }
+.kid-week .day small { display: block; width: 100%; padding: 0 2px; text-align: center; font-size: 13px; white-space: nowrap; overflow: hidden; }
+.check-row { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; font-weight: 500; cursor: pointer; }
+.check-row input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--teal); flex: none; }
+.check-row span { display: flex; flex-direction: column; gap: 2px; }
+.check-row small { font-size: 13px; font-weight: 400; color: var(--muted); }
 
 /* Settings / forms */
 .form { display: flex; flex-direction: column; gap: 14px; padding: 4px 20px 20px; }
