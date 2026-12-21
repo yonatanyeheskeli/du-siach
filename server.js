@@ -1,4 +1,4 @@
-// דו-שיח: שרת קטן שמגיש את האפליקציה ומנסח מחדש הודעות בעזרת Claude.
+// Co-Parents: שרת קטן שמגיש את האפליקציה ומנסח מחדש הודעות בעזרת Claude.
 // הפעלה: npm install && npm start  →  http://localhost:3000
 import http from "node:http";
 import fs from "node:fs/promises";
@@ -23,7 +23,7 @@ if (key.startsWith("sk-ant-") || process.env.ANTHROPIC_AUTH_TOKEN) {
   }
 }
 
-const SYSTEM_PROMPT = `אתה "דו-שיח", עוזר שעוזר להורים גרושים או פרודים לתקשר זה עם זה על הילדים בצורה רגועה ועניינית.
+const SYSTEM_PROMPT = `אתה "Co-Parents", עוזר שעוזר להורים גרושים או פרודים לתקשר זה עם זה על הילדים בצורה רגועה ועניינית.
 המשתמש כותב טיוטת הודעה להורה השני. תפקידך להציע ניסוח מחדש בעברית טבעית וישראלית (לא תרגומית) ש:
 - שומר על אותה כוונה ואותה בקשה מעשית. לא מוותר בשם המשתמש על מה שהוא רוצה ולא מוסיף התחייבויות חדשות.
 - מוריד האשמות, הכללות ("תמיד", "אף פעם"), סרקזם, עלבונות ואיומים.
@@ -179,6 +179,6 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`דו-שיח פועל: http://localhost:${PORT}`);
+  console.log(`Co-Parents פועל: http://localhost:${PORT}`);
   console.log(client ? `ניסוח מחדש עם ${MODEL}` : "אין פרטי גישה ל-Claude: מצב ניסוח מקומי בלבד");
 });

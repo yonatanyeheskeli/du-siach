@@ -1,4 +1,4 @@
-// דו-שיח: אפליקציה לתקשורת רגועה בין הורים גרושים.
+// Co-Parents: אפליקציה לתקשורת רגועה בין הורים גרושים.
 // כל הנתונים נשמרים במכשיר (localStorage). ניסוח מחדש עובר דרך השרת (Claude) או ניסוח מקומי כגיבוי.
 
 import { localRephrase as localRephraseCore, toneOf } from './rephrase-local.js';
@@ -254,7 +254,7 @@ function renderChat() {
       chip = `<p class="day-chip">${diff === 0 ? 'היום' : diff === 1 ? 'אתמול' : dayLabel(d)}</p>`;
     }
     const mine = m.from === me();
-    return `${chip}<div class="bubble ${mine ? 'mine' : 'theirs'}">${esc(m.text)}<span class="meta"><span>${timeOf(m.ts)}${m.assisted ? ' · נוסח בעזרת דו-שיח' : ''}</span><button type="button" class="mark" data-mark="${m.id}">סימון כהסכמה</button></span></div>`;
+    return `${chip}<div class="bubble ${mine ? 'mine' : 'theirs'}">${esc(m.text)}<span class="meta"><span>${timeOf(m.ts)}${m.assisted ? ' · נוסח בעזרת Co-Parents' : ''}</span><button type="button" class="mark" data-mark="${m.id}">סימון כהסכמה</button></span></div>`;
   }).join('');
 
   const st = chatStage;

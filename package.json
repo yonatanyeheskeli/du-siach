@@ -1,7 +1,7 @@
 {
   "name": "du-siach",
   "version": "0.1.0",
-  "description": "דו-שיח: תקשורת רגועה בין הורים גרושים, בעזרת AI",
+  "description": "Co-Parents: תקשורת רגועה בין הורים גרושים, בעזרת AI",
   "type": "module",
   "private": true,
   "scripts": {
