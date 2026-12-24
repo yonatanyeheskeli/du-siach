@@ -178,7 +178,7 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, "127.0.0.1", () => {
   console.log(`דו-שיח פועל: http://localhost:${PORT}`);
   console.log(client ? `ניסוח מחדש עם ${MODEL}` : "אין פרטי גישה ל-Claude: מצב ניסוח מקומי בלבד");
 });
